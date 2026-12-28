@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OZONE 2027 Sports Week</title>
+  <meta name="description" content="Website for OZONE 2027, the sports week of Rama Medical College, Hapur. Visitors see the sports, a countdown, the opening ceremony order and the venue, and can tap to light a torch.">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       1. COLORS & BASE RESET
+       ===================================================================== */
+    :root {
+      --blue: #4350af;
+      --navy: #0e1650;
+      --orange: #f4661b;
+      --sun: #ffc928;
+      --white: #fff;
+      --ink: #0e1650;
+      --soft: #f3f4f8;
+      color-scheme: dark;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px));
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font: 400 17px/1.7 Barlow, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, .big, .lanes b {
+      font-family: Montserrat, sans-serif;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+      margin-bottom: 20px;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 4px;
+      background: var(--orange);
+      margin: 12px auto 0;
+    }
+
+    p {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Focus styles for accessibility */
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--white);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 6px #000;
+    }
+
+    /* Accessibility toggles */
+    body.big-text {
+      zoom: 1.15;
+    }
+
+    body.contrast {
+      --blue: #000;
+      --navy: #000;
+      --ink: #000;
+      --soft: #fff;
+      --orange: #ffc928;
+      --sun: #fff;
+    }
+
+    /* =====================================================================
+       2. NOTICE BAR & HEADER
+       ===================================================================== */
+    .notice {
+      background: var(--sun);
+      color: var(--navy);
+      text-align: center;
+      padding: 8px 16px;
+      font-weight: 600;
+    }
+
+    header {
+      background: linear-gradient(110deg, var(--navy), var(--blue));
+      border-bottom: 5px solid var(--sun);
+      padding: 20px 5%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: clamp(12px, 3vw, 24px);
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    header .crest {
+      width: clamp(84px, 13vw, 120px);
+      flex: none;
+      background: var(--white);
+      border-radius: 50%;
+      padding: 6px;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+
+    header .brand h2 {
+      flex: 1;
+      min-width: 200px;
+      margin: 0;
+      font-size: clamp(1.4rem, 4vw, 2.4rem);
+      max-width: 17em;
+      text-wrap: balance;
+      text-align: left;
+    }
+
+    header h2::after {
+      display: none;
+    }
+
+    header .brand h2 small {
+      display: block;
+      margin-top: 6px;
+      font: 600 clamp(.95rem, 2.2vw, 1.2rem)/1.4 Barlow, sans-serif;
+      color: var(--sun);
+    }
+
+    header .btn {
+      margin: 0;
+    }
+
+    /* =====================================================================
+       3. NAVIGATION & BUTTONS
+       ===================================================================== */
+    nav {
+      position: sticky;
+      top: env(safe-area-inset-top, 0);
+      z-index: 5;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      gap: 22px;
+      justify-content: safe center;
+      padding: 14px;
+      overflow-x: auto;
+      border-bottom: 3px solid var(--orange);
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+
+    nav a.on {
+      border-color: var(--sun);
+      color: var(--sun);
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 18px 6px 0;
+      padding: 14px 28px;
+      background: var(--sun);
+      color: var(--navy);
+      border: 0;
+      border-radius: 4px;
+      font: 600 1rem Barlow, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       4. SECTIONS & HERO BANNER
+       ===================================================================== */
+    section {
+      padding: 72px 6%;
+      text-align: center;
+    }
+
+    .band {
+      background: var(--sun);
+      color: var(--navy);
+    }
+
+    .blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: 32px;
+      align-items: center;
+      background: var(--blue);
+      color: #fff;
+      text-align: left;
+      padding: 24px 6% 56px;
+    }
+
+    .slides {
+      display: grid;
+    }
+
+    .slide {
+      grid-area: 1 / 1;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .6s;
+    }
+
+    .slide.on {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .slide p {
+      margin: 0;
+      color: var(--sun);
+      font-weight: 600;
+    }
+
+    .slide h1 {
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      margin-top: 8px;
+    }
+
+    .dots {
+      grid-row: 2;
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .dots button {
+      width: 36px;
+      height: 24px;
+      border: 0;
+      border-top: 10px solid #0000;
+      border-bottom: 10px solid #0000;
+      background: #ffffff66 padding-box;
+      cursor: pointer;
+    }
+
+    .dots button.on {
+      background-color: var(--sun);
+    }
+
+    .logobox {
+      text-align: center;
+    }
+
+    .shield {
+      width: min(420px, 100%);
+      display: block;
+      margin: 10px auto;
+    }
+
+    @media (max-width: 700px) {
+      .logobox {
+        order: -1;
+      }
+      .logobox .shield {
+        width: min(280px, 80%);
+      }
+    }
+
+    /* =====================================================================
+       5. COUNTDOWN CLOCK
+       ===================================================================== */
+    .countbar {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 3%;
+    }
+
+    .countbar p {
+      color: var(--sun);
+      font-weight: 600;
+      font-size: clamp(1.15rem, 3vw, 1.6rem);
+      margin: 0 auto 14px;
+    }
+
+    .countbar .clock {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(8px, 2vw, 24px);
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .countbar .clock > div {
+      min-width: 0;
+      background: var(--blue);
+      color: var(--white);
+      border-bottom: 6px solid var(--orange);
+      border-radius: 6px;
+      padding: clamp(16px, 3vw, 32px) 2px;
+      font-size: clamp(.9rem, 2.2vw, 1.4rem);
+      line-height: 1.3;
+    }
+
+    .countbar .clock b {
+      display: block;
+      font-size: clamp(2.5rem, 11vw, 7rem);
+      line-height: 1.1;
+    }
+
+    /* =====================================================================
+       6. SPORTS & OPENING CEREMONY
+       ===================================================================== */
+    #sports {
+      background: var(--navy);
+      padding-left: 4%;
+      padding-right: 4%;
+    }
+
+    #sports h2,
+    #sports .lanes b {
+      font-family: Impact, Anton, sans-serif;
+      font-weight: 400;
+    }
+
+    #sports h2 {
+      font-size: clamp(2.6rem, 11vw, 3.6rem);
+    }
+
+    #sports h2::after {
+      display: none;
+    }
+
+    #sports .lanes {
+      list-style: none;
+      max-width: 820px;
+      margin: auto;
+      text-align: left;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    #sports .lanes li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 5px;
+      border-bottom: 2px solid #ffffff55;
+    }
+
+    #sports .lanes b {
+      font-size: clamp(2rem, 8.5vw, 2.8rem);
+    }
+
+    #sports .lanes span {
+      text-align: right;
+      font-size: clamp(1rem, 4.2vw, 1.3rem);
+    }
+
+    #sports p {
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    #ceremony ol {
+      max-width: 900px;
+      margin: auto;
+      text-align: left;
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      counter-reset: c;
+    }
+
+    #ceremony li {
+      counter-increment: c;
+      background: var(--white);
+      color: var(--navy);
+      padding: 18px;
+      border-radius: 6px;
+      border-bottom: 1px solid #ffffff44;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    #ceremony li::before {
+      content: counter(c, decimal-leading-zero);
+      display: block;
+      color: var(--blue);
+      font: 800 1.6rem Montserrat, sans-serif;
+    }
+
+    /* =====================================================================
+       7. FAQ, FOOTER & BACK TO TOP
+       ===================================================================== */
+    details {
+      max-width: 640px;
+      margin: auto;
+      text-align: left;
+      border-bottom: 2px solid #ffffff55;
+      padding: 14px 4px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    details p {
+      margin: 8px 0 0;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 28px;
+      text-align: center;
+      border-top: 4px solid var(--orange);
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      text-align: left;
+      max-width: 1100px;
+      margin: 0 auto 24px;
+    }
+
+    .cols p {
+      margin: 0;
+    }
+
+    .cols a {
+      display: block;
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .tools button {
+      font: 600 1rem Barlow, sans-serif;
+      padding: 10px 18px;
+      border: 2px solid var(--sun);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .tools button[aria-pressed="true"] {
+      background: var(--sun);
+      color: var(--navy);
+    }
+
+    #top {
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 6;
+      background: var(--orange);
+      color: var(--navy);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      text-decoration: none;
+    }
+
+    /* =====================================================================
+       8. ANIMATIONS
+       ===================================================================== */
+    @media (prefers-reduced-motion: no-preference) {
+      header .crest {
+        animation: spin-in 1s cubic-bezier(.2, .8, .2, 1) both;
+      }
+      header .brand h2,
+      header .btn {
+        animation: drop-in .8s .2s ease-out both;
+      }
+      .logobox {
+        animation: drop-in 1s .2s ease-out both;
+      }
+      .logobox .shield {
+        animation: float 4s ease-in-out infinite alternate;
+      }
+      .countbar .clock > div:last-child b {
+        animation: pop .5s ease-out;
+      }
+      #light {
+        animation: glow 1.8s ease-out infinite;
+      }
+      .btn {
+        transition: transform .2s, filter .2s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.1);
+      }
+    }
+
+    @keyframes spin-in {
+      from { opacity: 0; transform: rotate(-180deg) scale(.4); }
+    }
+    @keyframes drop-in {
+      from { opacity: 0; transform: translateY(-24px); }
+    }
+    @keyframes float {
+      to { transform: translateY(-14px); }
+    }
+    @keyframes pop {
+      from { transform: scale(1.25); color: var(--sun); }
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 0 0 #ffc928aa; }
+      to { box-shadow: 0 0 0 22px #ffc92800; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Notice Bar -->
+  <div class="notice">OZONE 2027  runs from 1st FEB - 6th FEB. Fixtures will be announced soon.</div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <!-- ATTACH EXTERNAL CREST IMAGE: Replace "crest.webp" with your image filename or URL -->
+      <img class="crest" src="crest.webp" alt="Rama Medical College crest">
+
+      <h2>
+        Rama Medical College and Research Center, Hapur
+      </h2>
+
+      <a class="btn" href="#register">Register now</a>
+    </div>
+  </header>
+
+  <!-- Navigation Menu -->
+  <nav aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#sports">Sports</a>
+    <a href="#ceremony">Ceremony</a>
+    <a href="#register">Register</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#venue">Venue</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="slides" aria-live="off">
+      <div class="slide on">
+        <p>OZONE 2027, 1 to 6 February</p>
+        <h1>The sky has no limits. Neither should you.</h1>
+        <a class="btn" href="#register">Register to play</a>
+      </div>
+      <div class="slide">
+        <p>Five headline sports</p>
+        <h1>Compete. Connect. Celebrate.</h1>
+        <a class="btn" href="#sports">View sports</a>
+      </div>
+      <div class="slide">
+        <p>Opening ceremony</p>
+        <h1>From lamp lighting to the torch.</h1>
+        <a class="btn" href="#ceremony">View the order</a>
+      </div>
+      <div class="dots"></div>
+    </div>
+
+    <div class="logobox">
+      <!-- ATTACH EXTERNAL LOGO/SHIELD IMAGE: Replace "ozone-logo.webp" with your image filename or URL -->
+      <img class="shield" src="ozone-logo.webp" alt="OZONE, Rama Medical College sports week">
+    </div>
+  </section>
+
+  <!-- Countdown Timer -->
+  <div class="countbar">
+    <p>Countdown to the opening, 1 February 2027</p>
+    <div class="clock" id="clock"></div>
+  </div>
+
+  <!-- About Section -->
+  <section class="band">
+    <h2>Striving together</h2>
+    <p>OZONE is our annual sports week, built on sportsmanship, discipline, teamwork and all-round growth. In every race run and every goal scored, we celebrate more than victory.</p>
+  </section>
+
+  <!-- Sports List -->
+  <section id="sports">
+    <h2>On the field</h2>
+    <ul class="lanes">
+      <li><b>Cricket</b><span>Bat, bowl, field</span></li>
+      <li><b>Football</b><span>Goals and grit</span></li>
+      <li><b>Basketball</b><span>Fast breaks</span></li>
+      <li><b>Volleyball</b><span>Serve and spike</span></li>
+      <li><b>Athletics</b><span>Track and throws</span></li>
+    </ul>
+    <p style="margin-top: 28px">Fixtures and the full list of events will be announced.</p>
+  </section>
+
+  <!-- Opening Ceremony Order -->
+  <section class="blue" id="ceremony">
+    <h2>Opening ceremony</h2>
+    <ol>
+      <li>Welcome & address</li>
+      <li>Lamp lighting</li>
+      <li>Shri Ganesh Vandana</li>
+      <li>Guest speeches</li>
+      <li>Dance performance</li>
+      <li>Band performance</li>
+      <li>Zumba and fun activities</li>
+      <li>Torch event</li>
+    </ol>
+  </section>
+
+  <!-- Interactive Torch Counter -->
+  <section id="torch">
+    <h2>Light the torch</h2>
+    <p>Tap to cheer for your batch.</p>
+    <div class="big" style="font-size: 5rem" id="n" aria-live="polite">0</div>
+    <button class="btn" id="light">🔥 Light the torch</button>
+  </section>
+
+  <!-- Registration Section -->
+  <section class="band" id="register">
+    <h2>Join OZONE 2027</h2>
+    <p id="regnote"></p>
+    <a class="btn" id="reg" style="background: var(--navy); color: #fff" target="_blank" rel="noopener">Register now</a>
+  </section>
+
+  <!-- Instagram Section -->
+  <section class="blue" id="instagram">
+    <h2>OZONE on Instagram</h2>
+    <p>Follow on Instagram for fixtures, updates and moments from sports week.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/ozone_ict/">Follow @ozone_ict</a>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <h2>Questions</h2>
+    <details>
+      <summary>When is OZONE 2027?</summary>
+      <p>From 1 to 6 February 2027.</p>
+    </details>
+    <details>
+      <summary>How do I register?</summary>
+      <p>Use the Register section on this page once registration opens.</p>
+    </details>
+    <details>
+      <summary>Where can I see fixtures?</summary>
+      <p>They will be announced. Follow OZONE on Instagram for updates.</p>
+    </details>
+  </section>
+
+  <!-- Venue Section -->
+  <section id="venue">
+    <h2>Venue</h2>
+    <p>Rama Medical College and Research Center, Pilkhuwa, Hapur, Uttar Pradesh, Pin Code: 245304</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rama+Medical+College+Pilkhuwa+Hapur">Open location</a>
+  </section>
+
+  <!-- Back to Top Button -->
+  <a id="top" href="#home" aria-label="Back to top">↑</a>
+
+  <!-- Footer -->
+  <footer>
+    <div class="cols">
+      <div>
+        <h3>OZONE 2027</h3>
+        <p>Across every finish line and beyond every limit, our spirits move as one.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="#sports">Sports</a>
+        <a href="#ceremony">Opening ceremony</a>
+        <a href="#register">Register</a>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>Rama Medical College and Research Center, Pilkhuwa, Hapur, Uttar Pradesh</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 10px; color: #ffc928; font-weight: 600">Created by @kaiwalya__ 🔱</div>
+
+    <div class="tools">
+      <button type="button" data-c="big-text" aria-pressed="false">Larger text</button>
+      <button type="button" data-c="contrast" aria-pressed="false">High contrast</button>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       9. JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    // 1. EDIT THESE TWO LINES
+    const OPENING = "2027-02-01T10:00:00+05:30"; // Opening day & time
+    const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfrZkkS4gGSd2PEXdUzJRNTQ1DIiGblfMXNGztjJq_EZ40z0w/viewform?usp=header"; // Your Google Form link
+
+    // 2. Countdown Clock
+    const openingDate = new Date(OPENING);
+    const clockEl = document.getElementById('clock');
+
+    function updateClock() {
+      let secondsLeft = Math.max(0, Math.floor((openingDate - Date.now()) / 1000));
+      const units = [
+        ['days', 86400],
+        ['hours', 3600],
+        ['minutes', 60],
+        ['seconds', 1]
+      ];
+
+      clockEl.innerHTML = units.map(([label, unitSeconds]) => {
+        const value = Math.floor(secondsLeft / unitSeconds);
+        secondsLeft %= unitSeconds;
+        return `<div><b class="big">${value}</b>${label}</div>`;
+      }).join('');
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 3. Scroll Animations & Torch Particles
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const animateEl = (el, from, delay = 0, duration = 800) => {
+        el.animate(
+          [from, { opacity: 1, transform: 'none' }],
+          { duration, delay, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }
+        );
+      };
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+
+          const isListItem = entry.target.tagName === 'LI';
+          const fromStyle = isListItem
+            ? { opacity: 0, transform: 'translateX(-60px)' }
+            : { opacity: 0, transform: 'translateY(36px)' };
+          const delay = isListItem
+            ? [...entry.target.parentNode.children].indexOf(entry.target) * 90
+            : 0;
+
+          animateEl(entry.target, fromStyle, delay);
+        });
+      }, { threshold: 0.2 });
+
+      document.querySelectorAll('section:not(.hero) h2, .lanes li, ol li, #clock, #venue p')
+        .forEach(el => observer.observe(el));
+
+      document.getElementById('light').addEventListener('click', ev => {
+        const rect = ev.currentTarget.getBoundingClientRect();
+        const emojis = ['🔥', '⭐', '🎉', '🏆'];
+
+        for (let i = 0; i < 14; i++) {
+          const particle = document.createElement('span');
+          particle.textContent = emojis[i % 4];
+          particle.style.cssText = `position:fixed; left:${rect.left + rect.width / 2}px; top:${rect.top}px; font-size:28px; pointer-events:none; z-index:9`;
+          document.body.append(particle);
+
+          particle.animate(
+            [
+              { transform: 'none', opacity: 1 },
+              {
+                transform: `translate(${(Math.random() - 0.5) * 300}px, ${-80 - Math.random() * 200}px) rotate(${Math.random() * 360}deg)`,
+                opacity: 0
+              }
+            ],
+            { duration: 1100, easing: 'ease-out' }
+          ).onfinish = () => particle.remove();
+        }
+      });
+    }
+
+    // 4. Torch Counter Click
+    let torchCount = 101;
+    document.getElementById('light').onclick = () => {
+      document.getElementById('n').textContent = ++torchCount;
+    };
+
+    // 5. Registration Form Link Setup
+    const regBtn = document.getElementById('reg');
+    const regNote = document.getElementById('regnote');
+    if (FORM) {
+      regBtn.href = FORM;
+      regNote.textContent = 'Registration opens in a new tab.';
+    } else {
+      regBtn.hidden = true;
+      regNote.textContent = 'Registration opens soon.';
+    }
+
+    // 6. Hero Slider
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsContainer = document.querySelector('.dots');
+    let currentSlide = 0;
+    let slideTimer;
+
+    function showSlide(index) {
+      currentSlide = index;
+      slides.forEach((slide, j) => slide.classList.toggle('on', index === j));
+      [...dotsContainer.children].forEach((dot, j) => dot.classList.toggle('on', index === j));
+    }
+
+    function startAutoSlide() {
+      clearInterval(slideTimer);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        slideTimer = setInterval(() => showSlide((currentSlide + 1) % slides.length), 6000);
+      }
+    }
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.onclick = () => {
+        showSlide(i);
+        startAutoSlide();
+      };
+      dotsContainer.append(dot);
+    });
+
+    showSlide(0);
+    startAutoSlide();
+
+    // 7. Accessibility Tools (Larger Text & High Contrast)
+    document.querySelectorAll('.tools button').forEach(btn => {
+      btn.onclick = () => {
+        const isActive = document.body.classList.toggle(btn.dataset.c);
+        btn.setAttribute('aria-pressed', isActive);
+      };
+    });
+
+    // 8. Active Nav Link on Scroll
+    const navLinks = [...document.querySelectorAll('nav a')];
+    const scrollSpy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle('on', link.hash === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    document.querySelectorAll('section[id]').forEach(section => scrollSpy.observe(section));
+  </script>
+
+</body>
+</html>
