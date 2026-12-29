@@ -465,7 +465,7 @@
     footer {
       background: var(--navy);
       color: #fff;
-      padding: 28px;
+      padding: 28px 28px 84px;
       text-align: center;
       border-top: 4px solid var(--orange);
     }
@@ -523,6 +523,21 @@
       place-items: center;
       font-size: 24px;
       text-decoration: none;
+    }
+
+    /* Music button */
+    #music {
+      position: fixed;
+      left: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 6;
+      padding: 11px 18px;
+      background: var(--sun);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 30px;
+      font: 600 1rem Barlow, sans-serif;
+      cursor: pointer;
     }
 
     /* =====================================================================
@@ -625,6 +640,17 @@
     @keyframes scroll { to { transform: translateX(-50%); } }
     @keyframes rise-in { from { opacity: 0; translate: -30px 0; } }
 
+
+    /* Sparks, first screen only */
+    .spark { position: absolute; bottom: -12px; width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px var(--orange); opacity: 0; }
+    .beam { opacity: .7; }
+    @media (prefers-reduced-motion: no-preference) {
+      .spark { animation: rise linear infinite; }
+    }
+    @keyframes rise {
+      10% { opacity: .9; }
+      to { transform: translate(30px, -460px) scale(.3); opacity: 0; }
+    }
   </style>
 </head>
 <body>
@@ -660,6 +686,18 @@
   <section class="hero" id="home">
 <div class="fx" aria-hidden="true">
 <div class="beam l"></div><div class="beam r"></div>
+<i class="spark" style="left:5%;animation-duration:7s;animation-delay:-0.0s"></i>
+<i class="spark" style="left:42%;animation-duration:8s;animation-delay:-1.7s"></i>
+<i class="spark" style="left:79%;animation-duration:9s;animation-delay:-3.4s"></i>
+<i class="spark" style="left:16%;animation-duration:10s;animation-delay:-5.1s"></i>
+<i class="spark" style="left:53%;animation-duration:11s;animation-delay:-6.8s"></i>
+<i class="spark" style="left:90%;animation-duration:7s;animation-delay:-8.5s"></i>
+<i class="spark" style="left:27%;animation-duration:8s;animation-delay:-1.2s"></i>
+<i class="spark" style="left:64%;animation-duration:9s;animation-delay:-2.9s"></i>
+<i class="spark" style="left:1%;animation-duration:10s;animation-delay:-4.6s"></i>
+<i class="spark" style="left:38%;animation-duration:11s;animation-delay:-6.3s"></i>
+<i class="spark" style="left:75%;animation-duration:7s;animation-delay:-8.0s"></i>
+<i class="spark" style="left:12%;animation-duration:8s;animation-delay:-0.7s"></i>
 </div>
     <div class="slides" aria-live="off">
       <div class="slide on">
@@ -699,8 +737,7 @@
   <!-- About Section -->
   <section class="band">
     <h2>Striving together</h2>
-    <p>OZONE is our annual sports week, built on sportsmanship, discipline, teamwork and all-round growth. </p>
-    <p>In every race run and every goal scored, we celebrate more than victory. <p>
+    <p>OZONE is our annual sports week, built on sportsmanship, discipline, teamwork and all-round growth. In every race run and every goal scored, we celebrate more than victory.</p>
   </section>
 
   <!-- Sports List -->
@@ -780,6 +817,11 @@
   <!-- Back to Top Button -->
   <a id="top" href="#home" aria-label="Back to top">↑</a>
 
+  <!-- Background Music -->
+  <!-- ATTACH EXTERNAL SONG: Replace "ozone-song.mp3" with your audio filename or URL -->
+  <audio id="song" src="ozone-song.mp3" loop autoplay preload="auto"></audio>
+  <button type="button" id="music">&#9654; Play music</button>
+
   <!-- Footer -->
   <footer>
     <div class="cols">
@@ -821,7 +863,10 @@
       "Football": "",
       "Basketball": "",
       "Volleyball": "",
-      "Athletics": ""
+      "Athletics": "",
+      "badminton": "",
+      "tenis": ""
+
     };
     const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfrZkkS4gGSd2PEXdUzJRNTQ1DIiGblfMXNGztjJq_EZ40z0w/viewform?usp=header"; // General form (backup)
 
@@ -967,6 +1012,36 @@
         btn.setAttribute('aria-pressed', isActive);
       };
     });
+
+    // Background Music (starts on open, or on the first tap if the browser blocks it)
+    const song = document.getElementById('song');
+    const musicBtn = document.getElementById('music');
+    song.volume = 0.5; // 0 = silent, 1 = full
+
+    function showMusicState() {
+      const playing = !song.paused;
+      musicBtn.textContent = playing ? '\u275A\u275A Pause music' : '\u25B6 Play music';
+    }
+
+    musicBtn.onclick = () => {
+      if (song.paused) song.play().catch(showMusicState);
+      else song.pause();
+    };
+    song.onplay = song.onpause = showMusicState;
+    song.onerror = () => { musicBtn.textContent = 'Song file not found'; };
+
+    // Try to play now; if blocked, start on the visitor's first tap or key press
+    const firstActions = ['click', 'touchend', 'keydown'];
+    function stopWaiting() {
+      firstActions.forEach(type => document.removeEventListener(type, startOnAction, true));
+    }
+    function startOnAction(ev) {
+      if (musicBtn.contains(ev.target)) return; // the button handles itself
+      song.play().catch(() => {});
+    }
+    firstActions.forEach(type => document.addEventListener(type, startOnAction, true));
+    song.addEventListener('playing', stopWaiting, { once: true });
+    song.play().catch(() => {});
 
     // 8. Active Nav Link on Scroll
     const navLinks = [...document.querySelectorAll('nav a')];
