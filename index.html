@@ -525,20 +525,39 @@
       text-decoration: none;
     }
 
-    /* Music button */
+    /* Music button: round, with bars that dance while the song plays */
     #music {
       position: fixed;
       left: 14px;
       bottom: calc(14px + env(safe-area-inset-bottom, 0px));
       z-index: 6;
-      padding: 11px 18px;
-      background: var(--sun);
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--sun), var(--orange));
       color: var(--navy);
-      border: 2px solid var(--navy);
-      border-radius: 30px;
-      font: 600 1rem Barlow, sans-serif;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 4px 14px #0006;
       cursor: pointer;
     }
+    #music svg { width: 26px; height: 26px; fill: currentColor; }
+    #music .eq { display: none; gap: 3px; align-items: flex-end; height: 22px; }
+    #music .eq i { width: 4px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; transform: scaleY(.5); }
+    #music .eq i:nth-child(2) { transform: scaleY(1); }
+    #music .eq i:nth-child(4) { transform: scaleY(.75); }
+    #music.playing .eq { display: flex; }
+    #music.playing svg { display: none; }
+    /* red slash across the note when paused */
+    #music:not(.playing)::after { content: ""; position: absolute; width: 34px; height: 3px; border-radius: 2px; background: #b00020; transform: rotate(-45deg); }
+    @media (prefers-reduced-motion: no-preference) {
+      #music .eq i { animation: eq .5s ease-in-out infinite alternate; }
+      #music .eq i:nth-child(2) { animation-delay: -.3s; }
+      #music .eq i:nth-child(3) { animation-delay: -.15s; }
+      #music .eq i:nth-child(4) { animation-delay: -.4s; }
+    }
+    @keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
 
     /* =====================================================================
        8. ANIMATIONS
@@ -820,7 +839,10 @@
   <!-- Background Music -->
   <!-- ATTACH EXTERNAL SONG: Replace "ozone-song.mp3" with your audio filename or URL -->
   <audio id="song" src="ozone-song.mp3" loop autoplay preload="auto"></audio>
-  <button type="button" id="music">&#9654; Play music</button>
+  <button type="button" id="music" aria-label="Play music" title="Play music">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h5V3h-7z"/></svg>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
 
   <!-- Footer -->
   <footer>
@@ -1020,7 +1042,10 @@
 
     function showMusicState() {
       const playing = !song.paused;
-      musicBtn.textContent = playing ? '\u275A\u275A Pause music' : '\u25B6 Play music';
+      const label = playing ? 'Pause music' : 'Play music';
+      musicBtn.classList.toggle('playing', playing);
+      musicBtn.setAttribute('aria-label', label);
+      musicBtn.title = label;
     }
 
     musicBtn.onclick = () => {
@@ -1028,7 +1053,7 @@
       else song.pause();
     };
     song.onplay = song.onpause = showMusicState;
-    song.onerror = () => { musicBtn.textContent = 'Song file not found'; };
+    song.onerror = () => { musicBtn.title = 'Song file not found'; musicBtn.setAttribute('aria-label', musicBtn.title); };
 
     // Try to play now; if blocked, start on the visitor's first tap or key press
     const firstActions = ['click', 'touchend', 'keydown'];
