@@ -301,6 +301,23 @@
       }
     }
 
+    /* One registration button per sport */
+    .sportreg {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 720px;
+      margin: 24px auto 0;
+    }
+
+    .sportreg .btn {
+      flex: 1 1 200px;
+      margin: 0;
+      background: var(--navy);
+      color: #fff;
+    }
+
     /* =====================================================================
        5. COUNTDOWN CLOCK
        ===================================================================== */
@@ -616,7 +633,7 @@
 
   <!-- Countdown Timer -->
   <div class="countbar">
-    <p>Countdown to the opening event </p>
+    <p>Countdown to the opening, 1 February 2027</p>
     <div class="clock" id="clock"></div>
   </div>
 
@@ -666,7 +683,7 @@
   <section class="band" id="register">
     <h2>Join OZONE 2027</h2>
     <p id="regnote"></p>
-    <a class="btn" id="reg" style="background: var(--navy); color: #fff" target="_blank" rel="noopener">Register now</a>
+    <div class="sportreg" id="sportreg"></div>
   </section>
 
   <!-- Instagram Section -->
@@ -734,9 +751,19 @@
        9. JAVASCRIPT
        ===================================================================== -->
   <script>
-    // 1. EDIT THESE TWO LINES
+    // 1. EDIT THESE LINES
     const OPENING = "2027-02-01T10:00:00+05:30"; // Opening day & time
-    const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfrZkkS4gGSd2PEXdUzJRNTQ1DIiGblfMXNGztjJq_EZ40z0w/viewform?usp=header"; // Your Google Form link
+
+    // Paste each sport's Google Form link between its quotes.
+    // A sport left empty ("") opens the general form below.
+    const SPORT_FORMS = {
+      "Cricket": "",
+      "Football": "",
+      "Basketball": "",
+      "Volleyball": "",
+      "Athletics": ""
+    };
+    const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfrZkkS4gGSd2PEXdUzJRNTQ1DIiGblfMXNGztjJq_EZ40z0w/viewform?usp=header"; // General form (backup)
 
     // 2. Countdown Clock
     const openingDate = new Date(OPENING);
@@ -819,16 +846,26 @@
       document.getElementById('n').textContent = ++torchCount;
     };
 
-    // 5. Registration Form Link Setup
-    const regBtn = document.getElementById('reg');
+    // 5. Registration Buttons (one per sport)
+    const regBox = document.getElementById('sportreg');
     const regNote = document.getElementById('regnote');
-    if (FORM) {
-      regBtn.href = FORM;
-      regNote.textContent = 'Registration opens in a new tab.';
-    } else {
-      regBtn.hidden = true;
-      regNote.textContent = 'Registration opens soon.';
-    }
+
+    Object.entries(SPORT_FORMS).forEach(([sport, link]) => {
+      const url = link || FORM;
+      const button = document.createElement('a');
+      button.className = 'btn';
+      if (url) {
+        button.href = url;
+        button.target = '_blank';
+        button.rel = 'noopener';
+        button.textContent = 'Register for ' + sport;
+      } else {
+        button.textContent = sport + ': opens soon';
+      }
+      regBox.append(button);
+    });
+
+    regNote.textContent = 'Choose your sport. The form opens in a new tab.';
 
     // 6. Hero Slider
     const slides = [...document.querySelectorAll('.slide')];
