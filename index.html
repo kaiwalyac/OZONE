@@ -573,6 +573,58 @@
       from { box-shadow: 0 0 0 0 #ffc928aa; }
       to { box-shadow: 0 0 0 22px #ffc92800; }
     }
+
+    /* =====================================================================
+       9. FIRST SCREEN EFFECTS
+       ===================================================================== */
+    .hero { position: relative; overflow: hidden; isolation: isolate; }
+    .hero > .slides, .hero > .logobox { position: relative; z-index: 1; }
+
+    .fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+    /* Stadium floodlights */
+    .beam {
+      position: absolute; top: -10%; width: 28%; height: 125%;
+      background: linear-gradient(#ffffff38, #ffffff00 85%);
+      clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+      transform-origin: 50% 0;
+    }
+    .beam.l { left: 2%; transform: rotate(-18deg); }
+    .beam.r { right: 2%; transform: rotate(18deg); }
+
+
+
+    /* Rings behind the logo */
+    .logobox { display: grid; place-items: center; }
+    .logobox > * { grid-area: 1 / 1; }
+    .logobox .shield { position: relative; filter: drop-shadow(0 0 24px #ffc92866); }
+    .ring { width: min(360px, 85%); aspect-ratio: 1; border: 3px solid var(--sun); border-radius: 50%; opacity: .25; pointer-events: none; }
+    @media (max-width: 700px) { .ring { width: min(250px, 72%); } }
+
+    /* Scrolling sports strip */
+    .ticker { overflow: hidden; background: var(--orange); color: var(--navy); white-space: nowrap; padding: 10px 0; font: 800 1.1rem Montserrat, sans-serif; text-transform: uppercase; }
+    .ticker div { display: inline-flex; }
+    .ticker span { padding-right: 32px; }
+
+    body.contrast .fx, body.contrast .ring { display: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .beam.l { animation: sweep-l 7s ease-in-out infinite alternate; }
+      .beam.r { animation: sweep-r 9s ease-in-out infinite alternate; }
+      .ring { animation: ripple 3.6s ease-out infinite; }
+      .ring + .ring { animation-delay: 1.8s; }
+      .ticker div { animation: scroll 22s linear infinite; }
+      .slide.on > * { animation: rise-in .7s ease-out both; }
+      .slide.on h1 { animation-delay: .12s; }
+      .slide.on .btn { animation-delay: .24s; }
+    }
+
+    @keyframes sweep-l { from { transform: rotate(-32deg); } to { transform: rotate(4deg); } }
+    @keyframes sweep-r { from { transform: rotate(32deg); } to { transform: rotate(-4deg); } }
+    @keyframes ripple { from { transform: scale(.75); opacity: .7; } to { transform: scale(1.35); opacity: 0; } }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+    @keyframes rise-in { from { opacity: 0; translate: -30px 0; } }
+
   </style>
 </head>
 <body>
@@ -606,6 +658,9 @@
 
   <!-- Hero Section -->
   <section class="hero" id="home">
+<div class="fx" aria-hidden="true">
+<div class="beam l"></div><div class="beam r"></div>
+</div>
     <div class="slides" aria-live="off">
       <div class="slide on">
         <p>OZONE 2027, 1 to 6 February</p>
@@ -626,10 +681,14 @@
     </div>
 
     <div class="logobox">
+      <span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
       <!-- ATTACH EXTERNAL LOGO/SHIELD IMAGE: Replace "ozone-logo.webp" with your image filename or URL -->
       <img class="shield" src="ozone-logo.webp" alt="OZONE, Rama Medical College sports week">
     </div>
   </section>
+
+  <!-- Sports Ticker -->
+  <div class="ticker" aria-hidden="true"><div><div><span>Cricket ★</span><span>Football ★</span><span>Basketball ★</span><span>Volleyball ★</span><span>Athletics ★</span><span>Cricket ★</span><span>Football ★</span><span>Basketball ★</span><span>Volleyball ★</span><span>Athletics ★</span></div><div><span>Cricket ★</span><span>Football ★</span><span>Basketball ★</span><span>Volleyball ★</span><span>Athletics ★</span><span>Cricket ★</span><span>Football ★</span><span>Basketball ★</span><span>Volleyball ★</span><span>Athletics ★</span></div></div></div>
 
   <!-- Countdown Timer -->
   <div class="countbar">
@@ -761,7 +820,10 @@
       "Football": "",
       "Basketball": "",
       "Volleyball": "",
-      "Athletics": ""
+      "Athletics": "",
+      "badminton": "",
+      "tenis": ""
+
     };
     const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfrZkkS4gGSd2PEXdUzJRNTQ1DIiGblfMXNGztjJq_EZ40z0w/viewform?usp=header"; // General form (backup)
 
